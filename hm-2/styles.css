@@ -1,0 +1,188 @@
+:root {
+  --bg: #f8f9fa;
+  --card: #fff;
+  --muted: #6b7280;
+  --accent: #0078d4;
+  --radius: 14px;
+  --container-w: 1000px;
+  --shadow: 0 8px 20px rgba(16, 24, 40, 0.06);
+  --gap: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body.page {
+  font-family: "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue",
+    Arial;
+  background: linear-gradient(180deg, var(--bg), #eef3ff 60%);
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+/* контейнер */
+.container {
+  width: 90%;
+  max-width: var(--container-w);
+  margin: 0 auto;
+}
+
+/* header / профиль */
+.site-header {
+  padding: 28px 0;
+}
+.profile {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.avatar-wrap {
+  flex: 0 0 auto;
+}
+.avatar {
+  width: 140px;
+  height: 140px;
+  border-radius: 18px;
+  object-fit: cover;
+  box-shadow: var(--shadow);
+  border: 4px solid rgba(255, 255, 255, 0.8);
+}
+.profile-info {
+  flex: 1;
+}
+.name {
+  margin: 0;
+  font-size: 1.6rem;
+  color: var(--accent);
+}
+.subtitle {
+  margin: 6px 0 12px;
+  color: var(--muted);
+}
+
+/* кнопки */
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+.btn.mail {
+  background: var(--accent);
+  color: white;
+  border: none;
+}
+.btn.mail:hover {
+  opacity: 0.95;
+}
+.btn.link {
+  background: transparent;
+  color: var(--accent);
+}
+
+/* main grid */
+.main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+  padding: 20px 0 60px;
+}
+
+/* карточки */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.card__title {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: var(--accent);
+  font-size: 1.05rem;
+}
+
+/* стили списков и чипов */
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 6px 0 0;
+  list-style: none;
+}
+.chip {
+  background: linear-gradient(90deg, #eef6ff, #ffffff);
+  padding: 6px 10px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(2, 6, 23, 0.04);
+  font-weight: 600;
+  color: #0b3a8a;
+}
+
+.meta-list {
+  padding-left: 16px;
+}
+.meta-list li {
+  margin: 6px 0;
+  color: var(--muted);
+}
+
+/* achievements */
+.achievements-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+/* footer */
+.site-footer {
+  padding: 18px 0;
+  background: transparent;
+  color: var(--muted);
+  text-align: center;
+  border-top: 1px dashed rgba(15, 23, 42, 0.04);
+}
+
+/* responsive */
+@media (min-width: 800px) {
+  .main {
+    grid-template-columns: 1fr 340px;
+  }
+  .achievements {
+    order: 2;
+  }
+  .skills {
+    order: 1;
+  }
+  .about {
+    order: 0;
+  }
+}
+
+@media (max-width: 799px) {
+  .profile {
+    flex-direction: row;
+    gap: 12px;
+  }
+  .avatar {
+    width: 110px;
+    height: 110px;
+  }
+  .name {
+    font-size: 1.25rem;
+  }
+}
